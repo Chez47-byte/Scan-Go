@@ -1,0 +1,17 @@
+name: mobile-ci
+on: [push]
+jobs:
+  lint-and-type-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: corepack enable
+      - run: cd mobile/customer-app && pnpm install && pnpm lint
+      - run: cd mobile/admin-app && pnpm install && pnpm lint
+  build:
+    needs: lint-and-type-check
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Run eas build --platform all --non-interactive after EAS credentials are configured."

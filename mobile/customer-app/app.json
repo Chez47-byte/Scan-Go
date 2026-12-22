@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "Scan & Go Customer",
+    "slug": "scan-go-customer",
+    "scheme": "scangocustomer",
+    "plugins": ["expo-camera", "expo-secure-store"]
+  }
+}

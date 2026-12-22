@@ -1,0 +1,21 @@
+server.port: 8084
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/retail_db}
+    username: ${SPRING_DATASOURCE_USERNAME:retail_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:retail_pass}
+  jpa:
+    hibernate.ddl-auto: validate
+    open-in-view: false
+  data.redis:
+    host: ${SPRING_DATA_REDIS_HOST:localhost}
+    port: ${SPRING_DATA_REDIS_PORT:6379}
+clients:
+  cart-service: ${CART_SERVICE_URL:http://localhost:8083}
+  product-service: ${PRODUCT_SERVICE_URL:http://localhost:8082}
+  auth-service: ${AUTH_SERVICE_URL:http://localhost:8081}
+internal.service-token: ${INTERNAL_SERVICE_TOKEN:dev-internal-token}
+razorpay.key:
+  id: ${RAZORPAY_KEY_ID:rzp_test_local}
+  secret: ${RAZORPAY_KEY_SECRET:local_secret}
+management.endpoints.web.exposure.include: health,info

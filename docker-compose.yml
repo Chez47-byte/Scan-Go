@@ -1,0 +1,60 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: retail_db
+      POSTGRES_USER: retail_user
+      POSTGRES_PASSWORD: retail_pass
+    ports: ["5432:5432"]
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U retail_user -d retail_db"]
+      interval: 10s
+      retries: 5
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      retries: 5
+  mailhog:
+    image: axllent/mailpit:latest
+    ports: ["1025:1025", "8025:8025"]
+  auth-service:
+    build: ./backend/auth-service
+    ports: ["8081:8081"]
+    env_file: .env.local
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+  product-service:
+    build: ./backend/product-service
+    ports: ["8082:8082"]
+    env_file: .env.local
+    depends_on:
+      postgres: { condition: service_healthy }
+      auth-service: { condition: service_started }
+  cart-service:
+    build: ./backend/cart-service
+    ports: ["8083:8083"]
+    env_file: .env.local
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      auth-service: { condition: service_started }
+  billing-service:
+    build: ./backend/billing-service
+    ports: ["8084:8084"]
+    env_file: .env.local
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      auth-service: { condition: service_started }
+  gateway:
+    build: ./backend/gateway
+    ports: ["8080:8080"]
+    env_file: .env.local
+    depends_on: [auth-service, product-service, cart-service, billing-service]
+volumes:
+  postgres_data:

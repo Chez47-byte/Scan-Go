@@ -1,0 +1,23 @@
+server.port: 8080
+spring:
+  main:
+    web-application-type: reactive
+  cloud:
+    gateway:
+      routes:
+        - id: auth
+          uri: ${AUTH_SERVICE_URL:http://localhost:8081}
+          predicates: [Path=/auth/**]
+        - id: products
+          uri: ${PRODUCT_SERVICE_URL:http://localhost:8082}
+          predicates: [Path=/products/**]
+        - id: cart
+          uri: ${CART_SERVICE_URL:http://localhost:8083}
+          predicates: [Path=/cart/**]
+        - id: billing
+          uri: ${BILLING_SERVICE_URL:http://localhost:8084}
+          predicates: [Path=/billing/**]
+  data.redis:
+    host: ${SPRING_DATA_REDIS_HOST:localhost}
+    port: ${SPRING_DATA_REDIS_PORT:6379}
+management.endpoints.web.exposure.include: health,info

@@ -1,0 +1,15 @@
+server.port: 8083
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/retail_db}
+    username: ${SPRING_DATASOURCE_USERNAME:retail_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:retail_pass}
+  jpa:
+    hibernate.ddl-auto: validate
+    open-in-view: false
+  data.redis:
+    host: ${SPRING_DATA_REDIS_HOST:localhost}
+    port: ${SPRING_DATA_REDIS_PORT:6379}
+clients.product-service: ${PRODUCT_SERVICE_URL:http://localhost:8082}
+internal.service-token: ${INTERNAL_SERVICE_TOKEN:dev-internal-token}
+management.endpoints.web.exposure.include: health,info

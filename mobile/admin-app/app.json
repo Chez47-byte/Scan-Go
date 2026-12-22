@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "Scan & Go Staff",
+    "slug": "scan-go-staff",
+    "scheme": "scangostaff",
+    "plugins": ["expo-camera", "expo-secure-store", "expo-image-picker"]
+  }
+}
