@@ -2,6 +2,7 @@ package com.retail.billing.api;
 
 import com.retail.billing.api.BillingDtos.*;
 import com.retail.billing.service.BillingService;
+import com.retail.billing.service.SalesReportService;
 import com.retail.common.domain.dto.ExitScanResultDto;
 import com.retail.common.domain.dto.ReceiptDto;
 import com.retail.common.domain.dto.SessionHistoryDto;
@@ -13,7 +14,18 @@ import org.springframework.web.bind.annotation.*;
 @RestController @RequestMapping("/billing")
 public class BillingController {
   private final BillingService service;
-  public BillingController(BillingService service) { this.service = service; }
+  private final SalesReportService reports;
+  public BillingController(BillingService service, SalesReportService reports) {
+    this.service = service;
+    this.reports = reports;
+  }
+
+  @GetMapping("/sales/summary")
+  SalesReportDtos.Summary salesSummary() { return reports.summary(); }
+
+  @GetMapping("/sales/bills")
+  Page<SalesReportDtos.Bill> salesBills(@RequestParam(defaultValue = "0") int page,
+      @RequestParam(defaultValue = "20") int size) { return reports.bills(page, size); }
 
   @PostMapping("/orders")
   OrderResponse order(@Valid @RequestBody OrderRequest request) {

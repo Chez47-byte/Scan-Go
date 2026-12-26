@@ -1,24 +1,33 @@
 import { useQuery } from '@tanstack/react-query';
 import { Text, View } from 'react-native';
 import { listProducts } from '../api/products';
-import { Card, Screen, Title, colors } from '../utils/ui';
+import { getSalesSummary } from '../api/billing';
+import { inr } from '../utils/formatters';
+import { Card, PrimaryButton, Screen, Title, colors } from '../utils/ui';
 
-export default function DashboardScreen() {
+export default function DashboardScreen({ navigation }) {
   const lowStock = useQuery({
     queryKey: ['low-stock'],
     queryFn: () => listProducts({ lowStock: true })
   });
 
   const products = lowStock.data?.content ?? [];
+  const sales = useQuery({ queryKey: ['sales-summary'], queryFn: getSalesSummary });
 
   return (
     <Screen>
       <Title>Store Dashboard</Title>
       <View style={{ flexDirection: 'row', gap: 12, marginBottom: 14 }}>
-        <Metric label="Sessions" value="--" />
-        <Metric label="Revenue" value="--" />
-        <Metric label="Items Sold" value="--" />
+        <Metric label="Bills" value={sales.data?.bills ?? '--'} />
+        <Metric label="Revenue" value={sales.data ? inr(sales.data.revenue) : '--'} />
+        <Metric label="Items Sold" value={sales.data?.itemsSold ?? '--'} />
       </View>
+      {sales.isError && <Text style={{ color: colors.danger }}>Sales summary could not be loaded.</Text>}
+      <Card>
+        <Title>Store team</Title>
+        <Text style={{ color: colors.muted, marginBottom: 12 }}>Browse staff assignments and status.</Text>
+        <PrimaryButton title="Open staff directory" onPress={() => navigation.navigate('StaffDirectory')} />
+      </Card>
 
       <Card>
         <Text style={{ color: colors.text, fontSize: 18, fontWeight: '800', marginBottom: 10 }}>Low Stock Alerts</Text>
