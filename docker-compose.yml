@@ -25,6 +25,12 @@ services:
     build: ./backend/auth-service
     ports: ["8081:8081"]
     env_file: .env.local
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://localhost:8081/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
@@ -34,7 +40,7 @@ services:
     env_file: .env.local
     depends_on:
       postgres: { condition: service_healthy }
-      auth-service: { condition: service_started }
+      auth-service: { condition: service_healthy }
   cart-service:
     build: ./backend/cart-service
     ports: ["8083:8083"]
@@ -42,7 +48,7 @@ services:
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
-      auth-service: { condition: service_started }
+      auth-service: { condition: service_healthy }
   billing-service:
     build: ./backend/billing-service
     ports: ["8084:8084"]
@@ -50,7 +56,7 @@ services:
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
-      auth-service: { condition: service_started }
+      auth-service: { condition: service_healthy }
   gateway:
     build: ./backend/gateway
     ports: ["8080:8080"]

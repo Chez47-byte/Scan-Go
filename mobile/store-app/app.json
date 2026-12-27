@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "Scan & Go Store",
+    "slug": "scan-go-store",
+    "scheme": "scangostore",
+    "plugins": ["expo-camera", "expo-secure-store", "expo-image-picker"]
+  }
+}

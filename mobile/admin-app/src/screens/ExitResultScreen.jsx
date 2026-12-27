@@ -26,7 +26,7 @@ export default function ExitResultScreen({ route, navigation }) {
           Grand Total: {inr(result.grandFinalTotal)}
         </Text>
       </Card>
-      <PrimaryButton title={result.allowed ? 'Scan Next Customer' : 'Scan Again'} onPress={() => navigation.navigate('ScanExit')} />
+      <PrimaryButton title={result.allowed ? 'Scan Next Customer' : 'Scan Again'} onPress={() => navigation.navigate('StaffTabs', { screen: 'ScanExit' })} />
     </Screen>
   );
 }

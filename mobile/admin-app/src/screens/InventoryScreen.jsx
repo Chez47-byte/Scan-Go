@@ -5,7 +5,7 @@ import { listProducts } from '../api/products';
 import { Card, PrimaryButton, Screen, Title, colors, styles } from '../utils/ui';
 import { inr } from '../utils/formatters';
 
-export default function InventoryScreen({ navigation }) {
+export default function InventoryScreen({ navigation, canAdd = false }) {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(0);
   const products = useQuery({
@@ -17,7 +17,7 @@ export default function InventoryScreen({ navigation }) {
     <Screen>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12, alignItems: 'center' }}>
         <Title>Inventory</Title>
-        <PrimaryButton title="+ Add" onPress={() => navigation.navigate('AddProduct')} />
+        {canAdd && <PrimaryButton title="+ Add" onPress={() => navigation.navigate('AddProduct')} />}
       </View>
 
       <TextInput placeholder="Search product name or brand" value={search}
